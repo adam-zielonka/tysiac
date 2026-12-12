@@ -64,8 +64,10 @@
       class:pass={passed}
       class:knowledge
       id={`seat-${seat}-bubble`}
-      aria-hidden={knowledge ? undefined : 'true'}>{bubble}</span
+      aria-hidden={knowledge ? undefined : 'true'}
     >
+      {bubble}
+    </span>
   {/if}
   <button
     type="button"
@@ -87,24 +89,27 @@
     <strong>{name}</strong>
     {#if hasMeta}
       <span class="meta" aria-hidden="true">
-        {#if isDealer}<span class="chip dealer" title={$tr('rozdaje')}>{$tr('R')}</span
-          >{/if}
+        {#if isDealer}<span class="chip dealer" title={$tr('rozdaje')}>
+            {$tr('R')}
+          </span>{/if}
         {#if isDeclarer}<span
             class="chip declarer"
             title={$tr('rozgrywa za {value}', { value: deal?.contract ?? 0 })}
-            ><svg viewBox="0 0 12 10"
-              ><path d="M1 9 .6 2.6 3.6 5 6 1l2.4 4 3-2.4L11 9Z" /></svg
-            >{deal?.contract}</span
-          >{/if}
+          >
+            <svg viewBox="0 0 12 10">
+              <path d="M1 9 .6 2.6 3.6 5 6 1l2.4 4 3-2.4L11 9Z" />
+            </svg>{deal?.contract}
+          </span>{/if}
         {#if showTricks}<span
             class="chip"
             title={$tr('lewy: {count}, punkty: {points}', { count: tricks, points })}
-            ><svg viewBox="0 0 12 12" class="tricks-icon"
-              ><rect x="1" y="3" width="6.5" height="8.5" rx="1" /><path
+          >
+            <svg viewBox="0 0 12 12" class="tricks-icon">
+              <rect x="1" y="3" width="6.5" height="8.5" rx="1" /><path
                 d="M4 1.5h5.5a1 1 0 0 1 1 1V9"
-              /></svg
-            >{tricks}</span
-          >{/if}
+              />
+            </svg>{tricks}
+          </span>{/if}
       </span>
     {/if}
     <span
@@ -113,8 +118,9 @@
       class:locked
       title={locked ? lockLabel : undefined}
       aria-hidden="true"
-      >{#if locked}<LockIcon />{/if}{formatNumber(score)}</span
     >
+      {#if locked}<LockIcon />{/if}{formatNumber(score)}
+    </span>
   </button>
 </div>
 

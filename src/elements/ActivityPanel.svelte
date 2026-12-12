@@ -25,8 +25,9 @@
 <details class="panel activity-panel">
   <summary>
     <span>{$tr('Ostatnie ruchy')}</span>
-    {#if latest}<span class="latest-move">{nameOf(latest.player)} · {textOf(latest)}</span
-      >{/if}
+    {#if latest}<span class="latest-move">
+        {nameOf(latest.player)} · {textOf(latest)}
+      </span>{/if}
   </summary>
   <ol class="activity-list" aria-label={$tr('Historia ruchów')}>
     {#each entries as entry, i (entry.id)}

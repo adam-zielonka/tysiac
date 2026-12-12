@@ -9,10 +9,11 @@
   role={label ? 'img' : undefined}
   aria-label={label || undefined}
   aria-hidden={label ? undefined : 'true'}
-  >{#if label}<title>{label}</title>{/if}<path
-    d="M3.6 6.2V4.6a2.4 2.4 0 0 1 4.8 0v1.6"
-  /><rect x="1.6" y="6.2" width="8.8" height="6.8" rx="1.6" /></svg
 >
+  {#if label}<title>{label}</title>{/if}<path
+    d="M3.6 6.2V4.6a2.4 2.4 0 0 1 4.8 0v1.6"
+  /><rect x="1.6" y="6.2" width="8.8" height="6.8" rx="1.6" />
+</svg>
 
 <style>
   .lock-icon {

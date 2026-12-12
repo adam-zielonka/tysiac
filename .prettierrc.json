@@ -4,8 +4,6 @@
   "printWidth": 90,
   "semi": false,
   "svelteSortOrder": "options-scripts-markup-styles",
-  "svelteStrictMode": false,
-  "svelteBracketNewLine": true,
   "svelteIndentScriptAndStyle": true,
   "trailingComma": "all",
   "useTabs": false,

@@ -22,12 +22,12 @@
   <summary>
     <span>{$tx('Tabela wyników')}</span>
     {#if started}
-      <span class="summary-totals"
-        >{#each [0, 1, 2] as seat}{seat ? ' · ' : ''}{nameOf(seat)}
+      <span class="summary-totals">
+        {#each [0, 1, 2] as seat}{seat ? ' · ' : ''}{nameOf(seat)}
           {formatNumber($game.scores[seat])}{#if lockedNow[seat]}<LockIcon
               label={lockLabel}
-            />{/if}{/each}</span
-      >
+            />{/if}{/each}
+      </span>
     {/if}
   </summary>
   <div class="table-scroll">
@@ -49,9 +49,9 @@
             <td class="contract" class:failed={!record.made}>
               {nameOf(record.declarer)} · {record.contract}
               <span class="mark" aria-hidden="true">{record.made ? '✓' : '✗'}</span>
-              <span class="visually-hidden"
-                >{record.made ? $tx('ugrany') : $tx('nieugrany')}</span
-              >
+              <span class="visually-hidden">
+                {record.made ? $tx('ugrany') : $tx('nieugrany')}
+              </span>
             </td>
             {#each [0, 1, 2] as seat}
               <td>
@@ -62,21 +62,24 @@
                       points: record.points[seat],
                       lock: lockLabel,
                     })}
-                    ><span aria-hidden="true">0 <LockIcon /></span><span
+                  >
+                    <span aria-hidden="true">0 <LockIcon /></span><span
                       class="visually-hidden"
-                      >{$tx('0, zdobyte {points} pkt bez zapisu — {lock}', {
+                    >
+                      {$tx('0, zdobyte {points} pkt bez zapisu — {lock}', {
                         points: record.points[seat],
                         lock: lockLabel,
-                      })}</span
-                    ></span
-                  >
+                      })}
+                    </span>
+                  </span>
                 {:else}
                   <span
                     class="delta"
                     class:negative={record.deltas[seat] < 0}
                     class:declarer={seat === record.declarer}
-                    >{signed(record.deltas[seat])}</span
                   >
+                    {signed(record.deltas[seat])}
+                  </span>
                 {/if}
                 <span class="running">{formatNumber(record.totals[seat])}</span>
               </td>
@@ -92,10 +95,10 @@
         <tr>
           <th scope="row" colspan="2">{$tx('Razem')}</th>
           {#each [0, 1, 2] as seat}
-            <td class="total" class:leader={started && $game.scores[seat] === best}
-              >{#if lockedNow[seat]}<LockIcon label={lockLabel} />
-              {/if}{formatNumber($game.scores[seat])}</td
-            >
+            <td class="total" class:leader={started && $game.scores[seat] === best}>
+              {#if lockedNow[seat]}<LockIcon label={lockLabel} />
+              {/if}{formatNumber($game.scores[seat])}
+            </td>
           {/each}
         </tr>
       </tfoot>

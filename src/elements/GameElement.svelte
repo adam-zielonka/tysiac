@@ -132,8 +132,10 @@
     <button
       class="close-button"
       on:click={() => settingsDialog.close()}
-      aria-label={$tr('Zamknij ustawienia')}>×</button
+      aria-label={$tr('Zamknij ustawienia')}
     >
+      ×
+    </button>
   </div>
   <section aria-label={$tr('Ustawienia')}>
     <div class="setting-row pace-row">
@@ -144,17 +146,18 @@
             type="button"
             aria-pressed={$game.thinkDelay === pace.think}
             on:click={() => game.setPace(pace.think, pace.trick)}
-            >{$tr(pace.label)}</button
           >
+            {$tr(pace.label)}
+          </button>
         {/each}
       </div>
     </div>
-    <label class="reveal setting-row"
-      ><span>{$tr('Pokaż karty rywali')}</span><input
+    <label class="reveal setting-row">
+      <span>{$tr('Pokaż karty rywali')}</span><input
         type="checkbox"
         bind:checked={allCardsVisible}
-      /></label
-    >
+      />
+    </label>
     <div class="setting-row meld-row">
       <span id="meld-label">{$tr('Wartości meldunków')}</span>
       <div
@@ -177,10 +180,11 @@
       </div>
       <div class="setting-notes">
         <p id="meld-hint">
-          <span aria-hidden="true">{$tr('Żołądź to ♣, wino ♠, serce ♥, dzwonek ♦.')}</span
-          ><span class="visually-hidden"
-            >{$tr('Żołądź to trefl, wino pik, serce kier, dzwonek karo.')}</span
-          >
+          <span aria-hidden="true">
+            {$tr('Żołądź to ♣, wino ♠, serce ♥, dzwonek ♦.')}
+          </span><span class="visually-hidden">
+            {$tr('Żołądź to trefl, wino pik, serce kier, dzwonek karo.')}
+          </span>
         </p>
         <p class="setting-note" role="status">
           {#if meldPending}{$tr('Zmiana obowiązuje od następnego rozdania.')}{/if}
@@ -194,14 +198,18 @@
           type="button"
           lang="pl"
           aria-pressed={$locale === 'pl'}
-          on:click={() => setLanguage('pl')}>Polski</button
+          on:click={() => setLanguage('pl')}
         >
+          Polski
+        </button>
         <button
           type="button"
           lang="en"
           aria-pressed={$locale === 'en'}
-          on:click={() => setLanguage('en')}>English</button
+          on:click={() => setLanguage('en')}
         >
+          English
+        </button>
       </div>
     </div>
   </section>
@@ -220,12 +228,12 @@
     {$tr('Bieżąca partia i jej wyniki zostaną porzucone. Wrócisz do wyboru graczy.')}
   </p>
   <div class="confirm-actions">
-    <button type="button" class="button subtle" on:click={() => confirmDialog.close()}
-      >{$tr('Graj dalej')}</button
-    >
-    <button type="button" class="button primary" on:click={backToSetup}
-      >{$tr('Nowa partia')}</button
-    >
+    <button type="button" class="button subtle" on:click={() => confirmDialog.close()}>
+      {$tr('Graj dalej')}
+    </button>
+    <button type="button" class="button primary" on:click={backToSetup}>
+      {$tr('Nowa partia')}
+    </button>
   </div>
 </dialog>
 
@@ -243,8 +251,10 @@
     <button
       class="close-button"
       on:click={() => rulesDialog.close()}
-      aria-label={$tr('Zamknij zasady')}>×</button
+      aria-label={$tr('Zamknij zasady')}
     >
+      ×
+    </button>
   </div>
   <div class="rules-grid">
     <p>

@@ -67,37 +67,40 @@
 
 <div class="hand-actions">
   {#if humanTurn && phase === 'bidding'}
-    <button type="button" class="button subtle" on:click={() => act({ type: 'pass' })}
-      >{$tr('Pas')}</button
-    >
+    <button type="button" class="button subtle" on:click={() => act({ type: 'pass' })}>
+      {$tr('Pas')}
+    </button>
     <div class="stepper" role="group" aria-label={$tr('Wysokość licytacji')}>
       <button
         type="button"
         aria-label={$tr('Mniej o 10')}
         aria-disabled={!bidOptions.length || bidValue <= bidOptions[0]}
-        on:click={() => (bidValue = stepOption(bidOptions, bidValue, -1))}>−</button
+        on:click={() => (bidValue = stepOption(bidOptions, bidValue, -1))}
       >
+        −
+      </button>
       <output aria-live="polite">{bidOptions.length ? bidValue : '—'}</output>
       <button
         type="button"
         aria-label={$tr('Więcej o 10')}
         aria-disabled={!bidOptions.length || bidValue >= (bidOptions.at(-1) ?? 0)}
-        on:click={() => (bidValue = stepOption(bidOptions, bidValue, 1))}>+</button
+        on:click={() => (bidValue = stepOption(bidOptions, bidValue, 1))}
       >
+        +
+      </button>
     </div>
     <button
       type="button"
       class="button primary"
       disabled={!bidOptions.length}
       on:click={bid}
-      >{bidOptions.length
-        ? $tr('Licytuj {value}', { value: bidValue })
-        : $tr('Licytuj')}</button
     >
+      {bidOptions.length ? $tr('Licytuj {value}', { value: bidValue }) : $tr('Licytuj')}
+    </button>
   {:else if humanTurn && phase === 'musik'}
-    <button type="button" class="button primary" on:click={() => act({ type: 'take' })}
-      >{$tr('Weź musik')}</button
-    >
+    <button type="button" class="button primary" on:click={() => act({ type: 'take' })}>
+      {$tr('Weź musik')}
+    </button>
   {:else if humanTurn && phase === 'giving'}
     <div class="recipients" role="group" aria-label={$tr('Komu oddać kartę')}>
       <span class="recipients-label">{$tr('Oddaj kartę:')}</span>
@@ -110,10 +113,9 @@
           aria-pressed={!given && giftTarget === seat}
           disabled={!!given}
           on:click={() => (giftTarget = seat)}
-          >{nameOf(seat)}{#if given}<span class="given-card">
-              ✓ {given.text}</span
-            >{/if}</button
         >
+          {nameOf(seat)}{#if given}<span class="given-card"> ✓ {given.text}</span>{/if}
+        </button>
       {/each}
     </div>
   {:else if humanTurn && phase === 'contract'}
@@ -123,20 +125,22 @@
         aria-label={$tr('Mniej o 10')}
         aria-disabled={contractValue <= (contractOptions[0] ?? 0)}
         on:click={() => (contractValue = stepOption(contractOptions, contractValue, -1))}
-        >−</button
       >
+        −
+      </button>
       <output aria-live="polite">{contractValue}</output>
       <button
         type="button"
         aria-label={$tr('Więcej o 10')}
         aria-disabled={contractValue >= (contractOptions.at(-1) ?? 0)}
         on:click={() => (contractValue = stepOption(contractOptions, contractValue, 1))}
-        >+</button
       >
+        +
+      </button>
     </div>
-    <button type="button" class="button primary" on:click={contract}
-      >{$tr('Graj za {value}', { value: contractValue })}</button
-    >
+    <button type="button" class="button primary" on:click={contract}>
+      {$tr('Graj za {value}', { value: contractValue })}
+    </button>
   {/if}
 </div>
 

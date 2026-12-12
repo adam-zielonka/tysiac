@@ -34,13 +34,13 @@
   >
     {#if tag}<span class={`tag ${tag.kind}`} aria-hidden="true">{tag.text}</span>{/if}
     {#if card}
-      <span class="corner" aria-hidden="true"
-        ><b>{card.figureText}</b><span>{card.colorText}</span></span
-      >
+      <span class="corner" aria-hidden="true">
+        <b>{card.figureText}</b><span>{card.colorText}</span>
+      </span>
       <span class="suit" aria-hidden="true">{card.colorText}</span>
-      <span class="corner bottom" aria-hidden="true"
-        ><b>{card.figureText}</b><span>{card.colorText}</span></span
-      >
+      <span class="corner bottom" aria-hidden="true">
+        <b>{card.figureText}</b><span>{card.colorText}</span>
+      </span>
     {:else}
       <span class="back-pattern"><span>♥</span></span>
     {/if}
@@ -57,13 +57,13 @@
   >
     {#if tag}<span class={`tag ${tag.kind}`} aria-hidden="true">{tag.text}</span>{/if}
     {#if card}
-      <span class="corner" aria-hidden="true"
-        ><b>{card.figureText}</b><span>{card.colorText}</span></span
-      >
+      <span class="corner" aria-hidden="true">
+        <b>{card.figureText}</b><span>{card.colorText}</span>
+      </span>
       <span class="suit" aria-hidden="true">{card.colorText}</span>
-      <span class="corner bottom" aria-hidden="true"
-        ><b>{card.figureText}</b><span>{card.colorText}</span></span
-      >
+      <span class="corner bottom" aria-hidden="true">
+        <b>{card.figureText}</b><span>{card.colorText}</span>
+      </span>
     {:else}
       <span class="back-pattern" aria-hidden="true"><span>♥</span></span>
     {/if}
