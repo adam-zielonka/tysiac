@@ -332,39 +332,39 @@
     <div class="table-info" class:placeholder={isSetup} aria-hidden={isSetup}>
       {#if deal && !isSetup}
         {#if phase === 'bidding'}
-          <span class="info-chip"
-            >{$tr('Rozdaje: {name}', { name: nameOf(deal.dealer) })}</span
-          >
-          <span class="info-chip"
-            >{$tr('Otwiera: {name} · 100', { name: nameOf(deal.opener) })}</span
-          >
+          <span class="info-chip">
+            {$tr('Rozdaje: {name}', { name: nameOf(deal.dealer) })}
+          </span>
+          <span class="info-chip">
+            {$tr('Otwiera: {name} · 100', { name: nameOf(deal.opener) })}
+          </span>
           {#if lockedNames.length}
-            <span class="info-chip lock-chip"
-              ><LockIcon />
+            <span class="info-chip lock-chip">
+              <LockIcon />
               {$tr('{names} · {score}+: punkty tylko jako rozgrywający', {
                 names: joinNames(lockedNames, $tr),
                 score: $game.lockScore,
-              })}</span
-            >
+              })}
+            </span>
           {/if}
         {:else}
-          <span class="info-chip trump" class:no-trump={deal.trump === null}
-            >{deal.trump === null
+          <span class="info-chip trump" class:no-trump={deal.trump === null}>
+            {deal.trump === null
               ? $tr('Bez atutu')
-              : $tr('Atut {suit}', { suit: suitText(deal.trump) })}</span
-          >
-          <span class="info-chip"
-            >{$tr('Kontrakt: {name} · {value}', {
+              : $tr('Atut {suit}', { suit: suitText(deal.trump) })}
+          </span>
+          <span class="info-chip">
+            {$tr('Kontrakt: {name} · {value}', {
               name: nameOf(deal.declarer),
               value: deal.contract,
-            })}</span
-          >
+            })}
+          </span>
           {#if phase === 'play' || phase === 'finished'}
-            <span class="info-chip"
-              >{$tr('Ugrane: {points} pkt', {
+            <span class="info-chip">
+              {$tr('Ugrane: {points} pkt', {
                 points: deal.pointsOf(deal.declarer),
-              })}</span
-            >
+              })}
+            </span>
           {/if}
         {/if}
       {:else}
@@ -416,9 +416,9 @@
       {/if}
     </div>
     {#if watching}
-      <span class="seat-context" class:placeholder={isSetup} aria-hidden={isSetup}
-        >{$tr('Obserwujesz grę')}</span
-      >
+      <span class="seat-context" class:placeholder={isSetup} aria-hidden={isSetup}>
+        {$tr('Obserwujesz grę')}
+      </span>
     {/if}
     <ActionBar bind:giftTarget afterAct={keepFocus} />
   </div>

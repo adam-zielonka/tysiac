@@ -40,8 +40,10 @@
       type="button"
       class="close-button"
       on:click={() => dialog.close()}
-      aria-label={$tr('Zamknij wybór gracza')}>×</button
+      aria-label={$tr('Zamknij wybór gracza')}
     >
+      ×
+    </button>
   </div>
   <p class="dialog-description" id={descriptionId}>
     {seat === 0
@@ -86,9 +88,9 @@
         </button>
         {#if strategy.description !== strategy.summary}
           <details class="details">
-            <summary aria-label={$tr('Szczegóły: {name}', { name: $tr(strategy.name) })}
-              >{$tr('Szczegóły')}</summary
-            >
+            <summary aria-label={$tr('Szczegóły: {name}', { name: $tr(strategy.name) })}>
+              {$tr('Szczegóły')}
+            </summary>
             <p>{$tr(strategy.description)}</p>
           </details>
         {/if}

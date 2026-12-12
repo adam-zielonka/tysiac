@@ -100,42 +100,42 @@
       </span>
     {/each}
     {#if !plays.length}
-      <span class="trick-empty"
-        >{$tr('Wychodzi: {name}', { name: nameOf(deal.turn) })}</span
-      >
+      <span class="trick-empty">
+        {$tr('Wychodzi: {name}', { name: nameOf(deal.turn) })}
+      </span>
     {/if}
   </div>
   <div class="center-caption trick-caption">
     {#if lastTrick && finished}
-      <strong
-        >{winner === 0 && $game.playersSelect[0] === PlayerType.Human
+      <strong>
+        {winner === 0 && $game.playersSelect[0] === PlayerType.Human
           ? $tr('Bierzesz ostatnią lewę · +{points}', { points: trickPoints })
           : $tr('{name} bierze ostatnią lewę · +{points}', {
               name: nameOf(winner),
               points: trickPoints,
-            })}</strong
-      >
+            })}
+      </strong>
     {:else if lastTrick}
-      <strong
-        >{winner === 0 && $game.playersSelect[0] === PlayerType.Human
+      <strong>
+        {winner === 0 && $game.playersSelect[0] === PlayerType.Human
           ? $tr('Bierzesz lewę · +{points}', { points: trickPoints })
           : $tr('{name} bierze lewę · +{points}', {
               name: nameOf(winner),
               points: trickPoints,
-            })}</strong
-      >
+            })}
+      </strong>
     {:else}
-      <span class="caption-label"
-        >{$tr('Lewa {number} z 8', { number: deal.trickNumber + 1 })}</span
-      >
+      <span class="caption-label">
+        {$tr('Lewa {number} z 8', { number: deal.trickNumber + 1 })}
+      </span>
     {/if}
     {#if meld}
-      <span class="meld-note"
-        >{$tr('Meldunek {suit} +{value} · nowy atut', {
+      <span class="meld-note">
+        {$tr('Meldunek {suit} +{value} · nowy atut', {
           suit: suitText(meld.color),
           value: meld.points,
-        })}</span
-      >
+        })}
+      </span>
     {/if}
   </div>
 {/if}

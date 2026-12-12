@@ -46,28 +46,28 @@
 {#if result}
   <div class="summary" class:game-over={gameOver}>
     <div class="summary-heading">
-      <span class="caption-label"
-        >{gameOver
+      <span class="caption-label">
+        {gameOver
           ? $tx('Koniec partii')
-          : $tx('Koniec rozdania {number}', { number: $game.dealNumber })}</span
-      >
-      <strong
-        >{result.declarer === 0 && $game.playersSelect[0] === PlayerType.Human
+          : $tx('Koniec rozdania {number}', { number: $game.dealNumber })}
+      </span>
+      <strong>
+        {result.declarer === 0 && $game.playersSelect[0] === PlayerType.Human
           ? $tx('Twój kontrakt: {value}', { value: result.contract })
           : $tx('{name} gra za {value}', {
               name: nameOf(result.declarer),
               value: result.contract,
-            })}</strong
-      >
-      <span class="verdict" class:failed={!result.made}
-        >{result.made
+            })}
+      </strong>
+      <span class="verdict" class:failed={!result.made}>
+        {result.made
           ? $tx('✓ Kontrakt ugrany ({points} pkt)', {
               points: result.points[result.declarer],
             })
           : $tx('✗ Kontrakt nieugrany ({points} pkt)', {
               points: result.points[result.declarer],
-            })}</span
-      >
+            })}
+      </span>
     </div>
     <table>
       <caption class="visually-hidden">{$tx('Wynik rozdania')}</caption>
@@ -83,34 +83,38 @@
       <tbody>
         {#each [0, 1, 2] as seat}
           <tr class:declarer={seat === result.declarer}>
-            <th scope="row"
-              >{nameOf(seat)}{#if seat === result.declarer}<span
+            <th scope="row">
+              {nameOf(seat)}{#if seat === result.declarer}<span
                   class="star"
                   aria-hidden="true"
                 >
-                  ★</span
-                ><span class="visually-hidden">
-                  ({$tx('gra za {value}', { value: result.contract })})</span
-                >{/if}</th
-            >
+                  ★
+                </span><span class="visually-hidden">
+                  ({$tx('gra za {value}', { value: result.contract })})
+                </span>{/if}
+            </th>
             <td>{result.cardPoints[seat]}</td>
             <td>{result.meldPoints[seat] || '–'}</td>
             {#if locked[seat]}
-              <td class="delta locked" title={lockLabel}
-                ><span aria-hidden="true">0 <LockIcon /></span><span
-                  class="visually-hidden">0, {lockLabel}</span
-                ></td
-              >
+              <td class="delta locked" title={lockLabel}>
+                <span aria-hidden="true">0 <LockIcon /></span><span
+                  class="visually-hidden"
+                >
+                  0, {lockLabel}
+                </span>
+              </td>
             {:else}
               <td
                 class="delta"
                 class:negative={deltas[seat] < 0}
-                class:positive={deltas[seat] > 0}>{signed(deltas[seat])}</td
+                class:positive={deltas[seat] > 0}
               >
+                {signed(deltas[seat])}
+              </td>
             {/if}
-            <td class="total" class:winner={gameOver && $game.winners.includes(seat)}
-              >{formatNumber($game.scores[seat])}</td
-            >
+            <td class="total" class:winner={gameOver && $game.winners.includes(seat)}>
+              {formatNumber($game.scores[seat])}
+            </td>
           </tr>
         {/each}
       </tbody>
@@ -126,13 +130,13 @@
     {#if gameOver}
       <p class="winner-text">{winnerText}</p>
       {#if endingText}<p class="ending-text">{endingText}</p>{/if}
-      <button type="button" class="button primary" on:click={() => game.prepare()}
-        >{$tx('Nowa partia')}</button
-      >
+      <button type="button" class="button primary" on:click={() => game.prepare()}>
+        {$tx('Nowa partia')}
+      </button>
     {:else}
-      <button type="button" class="button primary" on:click={() => game.nextDeal()}
-        >{$tx('Następne rozdanie')}</button
-      >
+      <button type="button" class="button primary" on:click={() => game.nextDeal()}>
+        {$tx('Następne rozdanie')}
+      </button>
     {/if}
   </div>
 {/if}
